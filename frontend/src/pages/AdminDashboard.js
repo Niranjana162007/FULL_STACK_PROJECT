@@ -35,7 +35,7 @@ const AdminDashboard = () => {
     try {
       const res = await adminAPI.getDashboardStats();
       if (res.data.success) setStats(res.data.stats);
-    } catch {
+    } catch (err) {
       showToast('Failed to load dashboard stats', 'error');
     } finally {
       setLoading(false);
@@ -50,7 +50,7 @@ const AdminDashboard = () => {
       if (searchQuery) params.search = searchQuery;
       const res = await adminAPI.getAllComplaints(params);
       if (res.data.success) setComplaints(res.data.complaints);
-    } catch {
+    } catch (err) {
       showToast('Failed to load complaints', 'error');
     }
   }, [statusFilter, priorityFilter, searchQuery]);
@@ -59,7 +59,7 @@ const AdminDashboard = () => {
     try {
       const res = await adminAPI.getAllUsers();
       if (res.data.success) setUsers(res.data.users);
-    } catch {
+    } catch (err) {
       showToast('Failed to load users', 'error');
     }
   }, []);
@@ -147,7 +147,7 @@ const AdminDashboard = () => {
       await adminAPI.toggleUserStatus(userId);
       showToast('User status updated');
       fetchUsers();
-    } catch {
+    } catch (err) {
       showToast('Failed to update user status', 'error');
     }
   };
