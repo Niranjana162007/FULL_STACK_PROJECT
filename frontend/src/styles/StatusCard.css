@@ -1,0 +1,59 @@
+.status-card {
+  background-color: var(--bg-primary);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  max-width: 700px;
+  margin: 2rem auto;
+}
+
+.status-card-header {
+  background: linear-gradient(135deg, #6c63ff, #06b6d4);
+  color: white;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-card-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.status-card-body {
+  padding: 1.5rem;
+}
+
+.status-info-row {
+  display: flex;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.status-info-row:last-child {
+  border-bottom: none;
+}
+
+.status-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 150px;
+  flex-shrink: 0;
+}
+
+.status-value {
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .status-info-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .status-label {
+    min-width: auto;
+  }
+}
